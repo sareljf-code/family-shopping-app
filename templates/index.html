@@ -31,13 +31,13 @@
             color: var(--text-main);
             min-height: 100vh;
             padding: 20px;
-            padding-bottom: 100px; /* Space for bottom nav */
+            padding-bottom: 105px;
         }
 
         header {
             text-align: center;
-            margin-bottom: 30px;
-            padding-top: 20px;
+            margin-bottom: 24px;
+            padding-top: 16px;
         }
 
         h1 {
@@ -46,12 +46,20 @@
             background: linear-gradient(to right, #38bdf8, #818cf8);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            margin-bottom: 5px;
+            margin-bottom: 4px;
         }
 
         p.subtitle {
             color: var(--text-muted);
             font-size: 0.9rem;
+            min-height: 1.2em;
+        }
+
+        .status-pill {
+            display: inline-block;
+            font-size: 0.78rem;
+            color: var(--accent);
+            margin-left: 6px;
         }
 
         .glass-panel {
@@ -63,48 +71,49 @@
             padding: 20px;
             margin-bottom: 20px;
             box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
 
         .item-list {
             list-style: none;
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 10px;
         }
 
         .item {
-            background: rgba(0,0,0,0.2);
+            background: rgba(0, 0, 0, 0.22);
             border-radius: 12px;
-            padding: 15px;
+            padding: 13px 15px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             border: 1px solid var(--glass-border);
-            animation: fadeIn 0.4s ease forwards;
-            opacity: 0;
         }
 
-        @keyframes fadeIn {
-            to { opacity: 1; transform: translateY(0); }
-            from { opacity: 0; transform: translateY(10px); }
+        .item.pending {
+            opacity: 0.7;
+            border-style: dashed;
         }
 
         .item-details {
             display: flex;
             flex-direction: column;
+            min-width: 0;
+            flex: 1;
+            margin-right: 12px;
         }
 
         .item-name {
             font-weight: 600;
-            font-size: 1.1rem;
+            font-size: 1.08rem;
+            overflow-wrap: break-word;
         }
 
         .item-qty {
             color: var(--text-muted);
             font-size: 0.95rem;
             font-weight: 600;
-            min-width: 20px;
+            min-width: 24px;
             text-align: center;
         }
 
@@ -112,15 +121,15 @@
             display: flex;
             align-items: center;
             gap: 10px;
-            margin-top: 8px;
+            margin-top: 7px;
         }
 
         .btn-qty {
             background: rgba(255, 255, 255, 0.1);
             border: 1px solid var(--glass-border);
             color: white;
-            width: 28px;
-            height: 28px;
+            width: 30px;
+            height: 30px;
             border-radius: 8px;
             display: flex;
             justify-content: center;
@@ -129,7 +138,7 @@
             font-size: 1rem;
             font-weight: bold;
         }
-        
+
         .btn-qty:active {
             transform: scale(0.9);
             background: var(--accent);
@@ -146,7 +155,7 @@
             justify-content: center;
             align-items: center;
             cursor: pointer;
-            transition: all 0.2s ease;
+            flex-shrink: 0;
         }
 
         .btn-delete:active {
@@ -155,17 +164,16 @@
             color: white;
         }
 
-        /* Fixed Bottom Action Bar */
         .bottom-bar {
             position: fixed;
             bottom: 0;
             left: 0;
             width: 100%;
-            background: rgba(15, 23, 42, 0.85);
+            background: rgba(15, 23, 42, 0.88);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
             border-top: 1px solid var(--glass-border);
-            padding: 15px 20px;
+            padding: 14px 16px;
             display: flex;
             gap: 10px;
             z-index: 100;
@@ -184,7 +192,7 @@
             background: transparent;
             border: none;
             color: white;
-            padding: 15px;
+            padding: 14px;
             font-family: inherit;
             font-size: 1rem;
             outline: none;
@@ -197,11 +205,11 @@
 
         input[type="number"] {
             flex: 1;
-            min-width: 60px;
+            min-width: 58px;
         }
 
         input::placeholder {
-            color: rgba(255,255,255,0.3);
+            color: rgba(255, 255, 255, 0.32);
         }
 
         .btn-add, .btn-camera {
@@ -211,14 +219,13 @@
             justify-content: center;
             align-items: center;
             cursor: pointer;
-            transition: transform 0.2s;
         }
 
         .btn-add {
             background: var(--accent);
             color: #0f172a;
             font-weight: 800;
-            padding: 0 20px;
+            padding: 0 18px;
         }
 
         .btn-add:active {
@@ -230,10 +237,10 @@
             background: var(--glass-bg);
             border: 1px solid var(--glass-border);
             color: var(--accent);
-            padding: 0 15px;
+            padding: 0 14px;
             position: relative;
         }
-        
+
         .btn-camera input[type="file"] {
             position: absolute;
             top: 0;
@@ -248,29 +255,32 @@
             transform: scale(0.95);
         }
 
-        .loader {
-            display: none;
+        .empty-state {
             text-align: center;
-            padding: 20px;
-            color: var(--accent);
-        }
-        
-        .category-header {
-            font-weight: 800;
-            font-size: 1.15rem;
-            color: var(--accent);
-            margin-top: 20px;
-            margin-bottom: 5px;
-            padding-bottom: 5px;
-            border-bottom: 1px solid var(--glass-border);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
+            padding: 24px 10px;
+            color: var(--text-muted);
         }
 
-        /* SVG Icons */
+        .category-header {
+            font-weight: 800;
+            font-size: 1.08rem;
+            color: var(--accent);
+            margin-top: 16px;
+            margin-bottom: 4px;
+            padding-bottom: 4px;
+            border-bottom: 1px solid var(--glass-border);
+            letter-spacing: 0.03em;
+            text-align: right;
+            direction: rtl;
+        }
+
+        .category-header:first-child {
+            margin-top: 0;
+        }
+
         .icon {
-            width: 24px;
-            height: 24px;
+            width: 22px;
+            height: 22px;
             stroke-width: 2;
             stroke: currentColor;
             fill: none;
@@ -283,243 +293,287 @@
 
     <header>
         <h1>Family Cart</h1>
-        <p class="subtitle">Synced with Google Sheets</p>
+        <p class="subtitle">
+            Synced with Google Sheets
+            <span id="statusPill" class="status-pill"></span>
+        </p>
     </header>
 
     <div class="glass-panel">
-        <div id="loader" class="loader">Syncing...</div>
-        <ul class="item-list" id="shoppingList">
-            <!-- Items will be injected here via JS -->
-        </ul>
+        <ul class="item-list" id="shoppingList"></ul>
     </div>
 
     <div class="bottom-bar">
-        <div class="btn-camera">
+        <div class="btn-camera" title="Scan product photo">
             <svg class="icon" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
             <input type="file" accept="image/*" capture="environment" id="cameraInput">
         </div>
         <div class="input-group">
-            <input type="text" id="itemName" placeholder="Item name..." />
-            <input type="number" id="itemQty" placeholder="Qty" value="1" />
+            <input type="text" id="itemName" dir="auto" placeholder="Item name..." autocomplete="off" />
+            <input type="number" id="itemQty" placeholder="Qty" value="1" min="1" />
         </div>
-        <button class="btn-add" id="addBtn">
+        <button class="btn-add" id="addBtn" aria-label="Add item">
             <svg class="icon" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
         </button>
     </div>
 
     <script>
-        const API_BASE = ''; // relative path
+        const API_BASE = '';
+        const CACHE_KEY = 'family_cart_items_v2';
+        const CATEGORY_ORDER = [
+            "פירות וירקות", "בשר ודגים", "מוצרי חלב וביצים", "מאפייה ולחם",
+            "מזווה ומוצרים יבשים", "חטיפים ומתוקים", "משקאות", "קפואים",
+            "טואלטיקה", "ניקיון", "פארמה ובריאות", "חיות מחמד", "שונות"
+        ];
+
         const listEl = document.getElementById('shoppingList');
-        const loaderEl = document.getElementById('loader');
+        const statusPill = document.getElementById('statusPill');
         const itemNameEl = document.getElementById('itemName');
         const itemQtyEl = document.getElementById('itemQty');
         const addBtn = document.getElementById('addBtn');
         const cameraInput = document.getElementById('cameraInput');
 
-        // Fetch List
-        async function fetchList() {
-            loaderEl.style.display = 'block';
+        let currentItems = [];
+        const qtyTimers = new Map();
+
+        function setStatus(msg) {
+            statusPill.textContent = msg ? `• ${msg}` : '';
+        }
+
+        function saveCache(items) {
             try {
-                const res = await fetch(`${API_BASE}/api/list`);
-                const data = await res.json();
-                renderList(data);
-            } catch (err) {
-                console.error("Error fetching list:", err);
-            } finally {
-                loaderEl.style.display = 'none';
+                localStorage.setItem(CACHE_KEY, JSON.stringify(items));
+            } catch (_) {}
+        }
+
+        function loadCache() {
+            try {
+                const raw = localStorage.getItem(CACHE_KEY);
+                return raw ? JSON.parse(raw) : [];
+            } catch (_) {
+                return [];
             }
         }
 
-        // Render List
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
         function renderList(items) {
             listEl.innerHTML = '';
-            
-            // Group items
+            if (!items || items.length === 0) {
+                const empty = document.createElement('li');
+                empty.className = 'empty-state';
+                empty.textContent = 'Your shopping list is empty.';
+                listEl.appendChild(empty);
+                return;
+            }
+
             const grouped = {};
             items.forEach(item => {
                 const cat = item.category || "שונות";
                 if (!grouped[cat]) grouped[cat] = [];
                 grouped[cat].push(item);
             });
-            
-            // Define strict order
-            const order = [
-                "פירות וירקות", "בשר ודגים", "מוצרי חלב וביצים", "מאפייה ולחם", 
-                "מזווה ומוצרים יבשים", "חטיפים ומתוקים", "משקאות", "קפואים", 
-                "טואלטיקה", "ניקיון", "פארמה ובריאות", "חיות מחמד", "שונות"
+
+            const orderedCats = [
+                ...CATEGORY_ORDER.filter(c => grouped[c] && grouped[c].length > 0),
+                ...Object.keys(grouped).filter(c => !CATEGORY_ORDER.includes(c))
             ];
-            // Render groups in order
-            let delay = 0;
-            order.forEach(cat => {
-                if (grouped[cat] && grouped[cat].length > 0) {
-                    // Render header
-                    const header = document.createElement('li');
-                    header.className = 'category-header';
-                    header.innerText = cat;
-                    listEl.appendChild(header);
-                    
-                    // Render items
-                    grouped[cat].forEach(item => {
-                        const li = document.createElement('li');
-                        li.className = 'item';
-                        li.style.animationDelay = `${delay * 0.05}s`;
-                        li.innerHTML = `
-                            <div class="item-details">
-                                <span class="item-name">${item.name}</span>
-                                <div class="qty-controls">
-                                    <button class="btn-qty" onclick="updateQty('${item.id}', ${parseInt(item.quantity) - 1})">-</button>
-                                    <span class="item-qty">${item.quantity}</span>
-                                    <button class="btn-qty" onclick="updateQty('${item.id}', ${parseInt(item.quantity) + 1})">+</button>
-                                </div>
+
+            const frag = document.createDocumentFragment();
+            orderedCats.forEach(cat => {
+                const header = document.createElement('li');
+                header.className = 'category-header';
+                header.textContent = cat;
+                frag.appendChild(header);
+
+                grouped[cat].forEach(item => {
+                    const li = document.createElement('li');
+                    li.className = item._pending ? 'item pending' : 'item';
+                    const qtyNum = parseInt(item.quantity, 10) || 1;
+                    li.innerHTML = `
+                        <div class="item-details">
+                            <span class="item-name" dir="auto">${escapeHtml(item.name)}</span>
+                            <div class="qty-controls">
+                                <button class="btn-qty" data-action="dec" aria-label="Decrease">-</button>
+                                <span class="item-qty">${escapeHtml(item.quantity)}</span>
+                                <button class="btn-qty" data-action="inc" aria-label="Increase">+</button>
                             </div>
-                            <button class="btn-delete" onclick="removeItem('${item.id}')">
-                                <svg class="icon" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
-                            </button>
-                        `;
-                        listEl.appendChild(li);
-                        delay++;
-                    });
-                }
+                        </div>
+                        <button class="btn-delete" data-action="del" aria-label="Remove">
+                            <svg class="icon" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+                        </button>
+                    `;
+                    li.querySelector('[data-action="dec"]').addEventListener('click', () => updateQty(item, qtyNum - 1));
+                    li.querySelector('[data-action="inc"]').addEventListener('click', () => updateQty(item, qtyNum + 1));
+                    li.querySelector('[data-action="del"]').addEventListener('click', () => removeItem(item));
+                    frag.appendChild(li);
+                });
             });
-            
-            // Catch any remaining categories not in the expected list
-            Object.keys(grouped).forEach(cat => {
-                if (!order.includes(cat)) {
-                    const header = document.createElement('li');
-                    header.className = 'category-header';
-                    header.innerText = cat;
-                    listEl.appendChild(header);
-                    
-                    grouped[cat].forEach(item => {
-                        const li = document.createElement('li');
-                        li.className = 'item';
-                        li.style.animationDelay = `${delay * 0.05}s`;
-                        li.innerHTML = `
-                            <div class="item-details">
-                                <span class="item-name">${item.name}</span>
-                                <div class="qty-controls">
-                                    <button class="btn-qty" onclick="updateQty('${item.id}', ${parseInt(item.quantity) - 1})">-</button>
-                                    <span class="item-qty">${item.quantity}</span>
-                                    <button class="btn-qty" onclick="updateQty('${item.id}', ${parseInt(item.quantity) + 1})">+</button>
-                                </div>
-                            </div>
-                            <button class="btn-delete" onclick="removeItem('${item.id}')">
-                                <svg class="icon" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
-                            </button>
-                        `;
-                        listEl.appendChild(li);
-                        delay++;
-                    });
-                }
-            });
+            listEl.appendChild(frag);
         }
 
-        // Add Item Manually
-        addBtn.addEventListener('click', async () => {
+        async function fetchList(fresh = false) {
+            setStatus('Updating...');
+            try {
+                const res = await fetch(`${API_BASE}/api/list${fresh ? '?fresh=1' : ''}`);
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const data = await res.json();
+                currentItems = data;
+                saveCache(currentItems);
+                renderList(currentItems);
+            } catch (err) {
+                console.error("Error fetching list:", err);
+            } finally {
+                setStatus('');
+            }
+        }
+
+        async function handleAdd() {
             const name = itemNameEl.value.trim();
-            const qty = itemQtyEl.value.trim();
+            const qty = itemQtyEl.value.trim() || '1';
             if (!name) return;
 
-            // Optimistic UI update
             itemNameEl.value = '';
             itemQtyEl.value = '1';
-            
+
+            const tempId = `tmp_${Date.now()}`;
+            const optimisticItem = { id: tempId, name, quantity: qty, category: 'שונות', _pending: true };
+            currentItems = [...currentItems, optimisticItem];
+            renderList(currentItems);
+            setStatus('Saving...');
+
             try {
-                await fetch(`${API_BASE}/api/add`, {
+                const res = await fetch(`${API_BASE}/api/add`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ name, quantity: qty })
                 });
-                fetchList(); // Refresh
+                const payload = await res.json();
+                if (!res.ok || !payload.item) throw new Error(payload.error || 'Add failed');
+                currentItems = currentItems.map(it => it.id === tempId ? payload.item : it);
+                saveCache(currentItems);
+                renderList(currentItems);
             } catch (err) {
                 console.error("Error adding:", err);
+                currentItems = currentItems.filter(it => it.id !== tempId);
+                renderList(currentItems);
+            } finally {
+                setStatus('');
             }
-        });
+        }
 
-        // Update Quantity
-        async function updateQty(id, newQty) {
+        function updateQty(item, newQty) {
             if (newQty < 1) {
-                removeItem(id);
+                removeItem(item);
                 return;
             }
-            try {
-                await fetch(`${API_BASE}/api/update_qty`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ id, quantity: newQty })
-                });
-                fetchList(); // Refresh
-            } catch (err) {
-                console.error("Error updating quantity:", err);
-            }
+            item.quantity = String(newQty);
+            saveCache(currentItems);
+            renderList(currentItems);
+
+            const key = `${item.id}::${item.name}`;
+            if (qtyTimers.has(key)) clearTimeout(qtyTimers.get(key));
+            qtyTimers.set(key, setTimeout(async () => {
+                qtyTimers.delete(key);
+                try {
+                    const res = await fetch(`${API_BASE}/api/update_qty`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ id: item.id, name: item.name, quantity: newQty })
+                    });
+                    if (!res.ok) fetchList(true);
+                } catch (err) {
+                    console.error("Error updating quantity:", err);
+                    fetchList(true);
+                }
+            }, 350));
         }
 
-        // Remove Item
-        async function removeItem(id) {
+        async function removeItem(item) {
+            const prev = [...currentItems];
+            currentItems = currentItems.filter(it => !(it.id === item.id && it.name === item.name));
+            saveCache(currentItems);
+            renderList(currentItems);
+
             try {
-                await fetch(`${API_BASE}/api/remove`, {
+                const res = await fetch(`${API_BASE}/api/remove`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ id })
+                    body: JSON.stringify({ id: item.id, name: item.name })
                 });
-                fetchList();
+                if (!res.ok) throw new Error('Delete failed');
             } catch (err) {
                 console.error("Error removing:", err);
+                currentItems = prev;
+                saveCache(currentItems);
+                renderList(currentItems);
             }
         }
 
-        // Handle Camera Capture
-        cameraInput.addEventListener('change', async (e) => {
+        addBtn.addEventListener('click', handleAdd);
+        itemNameEl.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') handleAdd();
+        });
+
+        cameraInput.addEventListener('change', (e) => {
             const file = e.target.files[0];
             if (!file) return;
 
-            // Downsize and compress image before uploading to save backend RAM
+            setStatus('Analyzing photo...');
             const reader = new FileReader();
             reader.onload = function(event) {
                 const img = new Image();
-                img.onload = async function() {
+                img.onload = function() {
                     const canvas = document.createElement('canvas');
-                    const MAX_WIDTH = 800; // Resize to a max width of 800px
+                    const MAX_WIDTH = 800;
                     let width = img.width;
                     let height = img.height;
-                    
                     if (width > MAX_WIDTH) {
-                        const scaleSize = MAX_WIDTH / width;
+                        height = height * (MAX_WIDTH / width);
                         width = MAX_WIDTH;
-                        height = height * scaleSize;
                     }
-
                     canvas.width = width;
                     canvas.height = height;
-                    const ctx = canvas.getContext('2d');
-                    ctx.drawImage(img, 0, 0, width, height);
+                    canvas.getContext('2d').drawImage(img, 0, 0, width, height);
 
-                    // Convert to compressed JPEG (70% quality)
                     canvas.toBlob(async (blob) => {
                         const formData = new FormData();
                         formData.append('image', blob, 'photo.jpg');
-
                         try {
-                            await fetch(`${API_BASE}/api/vision`, {
+                            const res = await fetch(`${API_BASE}/api/vision`, {
                                 method: 'POST',
                                 body: formData
                             });
-                            fetchList(); // Refresh the list to show the 'Analyzing photo...' row
+                            const payload = await res.json();
+                            if (!res.ok || !payload.item) throw new Error(payload.error || 'Vision failed');
+                            currentItems = [...currentItems, payload.item];
+                            saveCache(currentItems);
+                            renderList(currentItems);
                         } catch (err) {
                             console.error("Error sending image:", err);
+                        } finally {
+                            setStatus('');
                         }
                     }, 'image/jpeg', 0.7);
                 };
                 img.src = event.target.result;
             };
             reader.readAsDataURL(file);
-            
-            // Clear input so it can trigger again
             cameraInput.value = '';
         });
 
-        // Initial fetch
-        fetchList();
+        // Instant paint from localStorage at 0 ms, then refresh silently from server
+        currentItems = loadCache();
+        if (currentItems.length > 0) {
+            renderList(currentItems);
+        }
+        fetchList(false);
     </script>
 </body>
 </html>
